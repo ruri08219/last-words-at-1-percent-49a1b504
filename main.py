@@ -53,6 +53,7 @@ def main() -> None:
             f.write(text)
             f.flush()
             os.fsync(f.fileno())
+        os.chmod(tmp_path, 0o644)
         os.replace(tmp_path, OUTPUT_PATH)
     except BaseException:
         try:
